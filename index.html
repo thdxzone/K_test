@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kritik Test</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 480px; margin: 64px auto; padding: 0 16px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    p.alt { margin-top: 0; opacity: .7; font-size: .9rem; }
+    .row { display: flex; gap: 8px; margin-top: 24px; }
+    input {
+      flex: 1; padding: 10px 12px; font-size: 1rem;
+      border: 1px solid #8884; border-radius: 8px;
+    }
+    button {
+      padding: 10px 16px; font-size: 1rem; border: 0; border-radius: 8px;
+      background: #3ecf8e; color: #0b2a1c; font-weight: 600; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.05); }
+    ul { padding-left: 18px; margin-top: 20px; }
+    li { margin: 6px 0; }
+    .bos { opacity: .6; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Kritik Test Uygulaması</h1>
+  <p class="alt">GitHub → Coolify yayın hattını denemek için.</p>
+
+  <form class="row" id="form">
+    <input id="kutu" placeholder="Bir şey yaz..." autocomplete="off" required>
+    <button type="submit">Ekle</button>
+  </form>
+
+  <ul id="liste"><li class="bos">Henüz kayıt yok.</li></ul>
+
+  <script>
+    const form = document.getElementById('form');
+    const kutu = document.getElementById('kutu');
+    const liste = document.getElementById('liste');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const metin = kutu.value.trim();
+      if (!metin) return;
+      liste.querySelector('.bos')?.remove();
+      const li = document.createElement('li');
+      li.textContent = `${new Date().toLocaleTimeString('tr-TR')} — ${metin}`;
+      liste.prepend(li);
+      kutu.value = '';
+      kutu.focus();
+    });
+  </script>
+</body>
+</html>
